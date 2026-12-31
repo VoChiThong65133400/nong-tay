@@ -76,3 +76,11 @@ const VOUCHERS={
   SINHVIEN10:{min:60,calc:(s,sh)=>Math.min(20,Math.round(s*0.1)),desc:"Giảm 10% (tối đa 20.000đ) cho đơn từ 60.000đ"},
   FREESHIP:{min:50,calc:(s,sh)=>sh,desc:"Miễn phí giao hàng cho đơn từ 50.000đ"}
 };
+const DEMO_REVIEWS=[
+  {name:"Minh Thư (KTX ĐH Nha Trang)",stars:5,dish:"Combo Sinh viên NTU",time:"Hôm qua",text:"Giao siêu nhanh tầm 15 phút là tới cổng KTX, cơm gà xối mỡ da vẫn giòn rụm. Quét VietQR trên điện thoại rất tiện!"},
+  {name:"Hoàng Nam (P. Vĩnh Thọ)",stars:5,dish:"Burger bò 2 tầng BBQ",time:"2 ngày trước",text:"Burger 2 tầng thịt dày, sốt BBQ thơm. Thích nhất là bấm Tùy chọn thêm trứng ốp la với bỏ hành cực nhanh."},
+  {name:"Ngọc Hân (P. Vĩnh Phước)",stars:5,dish:"Mì Ý gà giòn sốt phô mai",time:"3 ngày trước",text:"Đặt trưa cho nhóm bạn áp mã NONGTAY15K được giảm 15k lại còn freeship dưới 2 km. Sốt phô mai béo vừa, không bị ngấy."},
+  {name:"Quốc Bảo (Đường 2/4)",stars:4,dish:"Cánh gà chiên nước mắm tỏi (3 cánh)",time:"4 ngày trước",text:"Cánh gà thấm vị tỏi phi thơm nức, gói trong túi giữ nhiệt nên mở ra còn nóng hổi. Sẽ đặt lại cuối tuần!"},
+  {name:"Thanh Trúc (P. Vĩnh Hải)",stars:5,dish:"Matcha đá xay kem cheese",time:"5 ngày trước",text:"Đồ uống đóng gói kỹ không bị đổ, kem cheese béo mặn rất hợp. Có thể tải mã QR về máy chuyển khoản nhanh gọn."},
+  {name:"Đức Anh (Gần ĐH Nha Trang)",stars:5,dish:"Combo Cặp đôi Mì Ý",time:"1 tuần trước",text:"2 người ăn no căng, khoai lắc phô mai vẫn giòn. Giao diện điện thoại dễ bấm, xem tiến độ đơn hàng rõ ràng."}
+];

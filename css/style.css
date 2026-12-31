@@ -564,6 +564,34 @@ body.has-mbar .float-tools{bottom:calc(154px + env(safe-area-inset-bottom,0px))}
   .nav-loc{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
   .nav-loc-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
 }
+/* Customer Reviews (Demo) */
+.rev-sec{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.rev-head h2{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-demo-tag{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--red);border:1px solid var(--line)}
+.rev-sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.rev-score-box{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.rev-score-box b{font-family:"Baloo 2",system-ui,sans-serif;font-size:28px;color:var(--red);line-height:1}
+.rev-score-box small{display:block;font-size:12px;color:var(--muted)}
+.rev-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:768px){.rev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.rev-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rev-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.rev-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rev-author{font-weight:700;font-size:13.5px;line-height:1.3}
+.rev-time{font-size:11.5px;color:var(--muted)}
+.rev-dish{display:inline-block;width:fit-content;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--red)}
+.rev-card p{margin:0;font-size:13.5px;color:var(--ink);line-height:1.45}
+.rev-form-box{margin-top:14px}
+.rev-form-box summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.rev-form-box summary::-webkit-details-marker{display:none}
+.rev-form-box summary::after{content:"▾";color:var(--red)}
+.rev-form-box[open] summary::after{content:"▴"}
+.rev-form-body{margin-top:10px}
+.rev-stars-pick{display:flex;gap:4px;margin-bottom:6px}
+.rev-form-row{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+@media(min-width:640px){.rev-form-row{grid-template-columns:1fr 1fr}}
+
 /* Support SLA, Tickets & FAQ */
 .sup-sla{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 16px}
 @media(min-width:640px){.sup-sla{grid-template-columns:repeat(3,1fr)}}

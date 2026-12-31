@@ -119,6 +119,41 @@
     Không tìm thấy món phù hợp. <button type="button" class="btn-ghost" id="reset-filters" style="min-height:32px;padding:4px 12px;margin-left:6px">Xem tất cả món</button>
   </div>
   <div id="menu"></div>
+
+  <div class="rev-sec" id="danh-gia">
+    <div class="rev-head">
+      <div>
+        <h2>⭐ Đánh giá từ khách hàng <span class="rev-demo-tag">Dữ liệu Demo minh họa</span></h2>
+        <p class="rev-sub">Các nhận xét bên dưới là nội dung mô phỏng cho bản demo đồ án, không phải đánh giá thực tế.</p>
+      </div>
+      <div class="rev-score-box">
+        <b id="rev-avg">4.9</b>
+        <div><span class="star">★★★★★</span><small id="rev-cnt">6 đánh giá mẫu</small></div>
+      </div>
+    </div>
+    <div class="rev-grid" id="rev-grid"></div>
+    <details class="card-panel rev-form-box">
+      <summary>✍️ Viết đánh giá chạy thử (Demo)</summary>
+      <div class="rev-form-body">
+        <div class="rev-stars-pick" id="rev-stars-pick" aria-label="Chọn số sao">
+          <button type="button" class="rate-star on" data-rstar="1">★</button>
+          <button type="button" class="rate-star on" data-rstar="2">★</button>
+          <button type="button" class="rate-star on" data-rstar="3">★</button>
+          <button type="button" class="rate-star on" data-rstar="4">★</button>
+          <button type="button" class="rate-star on" data-rstar="5">★</button>
+        </div>
+        <div class="rev-form-row">
+          <input id="rev-name" placeholder="Tên của bạn (vd: Minh Anh)">
+          <input id="rev-dish" placeholder="Món đã đặt (vd: Combo Sinh viên NTU)">
+        </div>
+        <textarea id="rev-text" rows="2" placeholder="Nhập nhận xét chạy thử về món ăn, giao hàng hoặc thanh toán QR..."></textarea>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+          <button type="button" id="btn-rev-post" class="btn-primary">Đăng đánh giá thử</button>
+          <small id="rev-msg" class="auth-msg" style="margin:0"></small>
+        </div>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section id="gio-hang" hidden>

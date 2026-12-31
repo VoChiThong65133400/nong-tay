@@ -924,10 +924,10 @@ $("btn-del-orders").onclick=()=>{
   showToast("🗑️ Đã xóa lịch sử đơn hàng");
 };
 $("btn-del-all").onclick=()=>{
-  try{["nt_ids","nt_db","nt_users","nt_session","nt_favs","nt_tickets","nt_consent","nt_ratings"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{["nt_ids","nt_db","nt_users","nt_session","nt_favs","nt_tickets","nt_consent","nt_ratings","nt_reviews"].forEach(k=>localStorage.removeItem(k))}catch(e){}
   curUser=null;favs={};quickFilter="all";bank={...DEMO_BANK};
   $("name").value="";$("phone").value="";$("addr").value="";
-  syncAuthUI(false);syncConsentUI();updateNavBadges();applyMenuFilter();watchMine();startMgr();renderTickets();
+  syncAuthUI(false);syncConsentUI();updateNavBadges();applyMenuFilter();watchMine();startMgr();renderTickets();renderReviews();
   $("data-preview").hidden=true;
   $("data-msg").className="auth-msg ok";
   $("data-msg").textContent="Đã xóa toàn bộ dữ liệu cá nhân, tài khoản, phiếu hỗ trợ và lịch sử đơn trên trình duyệt.";
@@ -1357,5 +1357,40 @@ $("btn-theme").onclick=()=>{
   applyTheme(curDark?"light":"dark",true);
 };
 
+/* Demo Customer Reviews */
+const readUserRevs=()=>{try{return JSON.parse(localStorage.getItem("nt_reviews")||"[]")}catch(e){return[]}};
+const writeUserRevs=r=>{try{localStorage.setItem("nt_reviews",JSON.stringify(r.slice(0,10)))}catch(e){}};
+let revPickStar=5;
+function renderReviews(){
+  const all=[...readUserRevs(),...DEMO_REVIEWS];
+  const avg=(all.reduce((s,r)=>s+(r.stars||5),0)/all.length).toFixed(1);
+  $("rev-avg").textContent=avg;
+  $("rev-cnt").textContent=all.length+" đánh giá minh họa";
+  $("rev-grid").innerHTML=all.map(r=>`
+    <article class="rev-card">
+      <div class="rev-card-top">
+        <div><div class="rev-author">${E(r.name)}</div><div class="rev-time">${E(r.time)} · Demo</div></div>
+        <span class="star" aria-label="${r.stars} sao">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span>
+      </div>
+      ${r.dish?`<span class="rev-dish">🍽️ ${E(r.dish)}</span>`:""}
+      <p>${E(r.text)}</p>
+    </article>`).join("");
+}
+$("rev-stars-pick").onclick=e=>{
+  const b=e.target.closest("[data-rstar]");if(!b)return;
+  revPickStar=+b.dataset.rstar;
+  document.querySelectorAll("#rev-stars-pick .rate-star").forEach(x=>x.classList.toggle("on",+x.dataset.rstar<=revPickStar));
+};
+$("btn-rev-post").onclick=()=>{
+  const name=$("rev-name").value.trim()||(curUser?curUser.name:"Khách chạy thử");
+  const dish=$("rev-dish").value.trim()||"Đơn hàng Nóng Tay";
+  const text=$("rev-text").value.trim();
+  if(!text){$("rev-msg").className="auth-msg";$("rev-msg").textContent="Nhập nhận xét ngắn trước khi đăng.";return}
+  writeUserRevs([{name,stars:revPickStar,dish,time:"Vừa xong",text},...readUserRevs()]);
+  $("rev-text").value="";$("rev-msg").className="auth-msg ok";$("rev-msg").textContent="✓ Đã đăng đánh giá chạy thử!";
+  renderReviews();
+  showToast("⭐ Cảm ơn bạn đã gửi đánh giá thử!");
+};
+
 $("close-ribbon").onclick=()=>{$("demo-ribbon").hidden=true};
-addEventListener("hashchange",route);initDb();initMenu();draw();syncAuthUI(false);renderTickets();route();
+addEventListener("hashchange",route);initDb();initMenu();draw();syncAuthUI(false);renderTickets();renderReviews();route();
